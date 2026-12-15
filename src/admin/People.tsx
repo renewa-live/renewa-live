@@ -73,7 +73,7 @@ export default function People<T extends Person>(p: Props<T>) {
                     <span><b>{r.name}</b><small>{p.summary(r)}</small></span>
                   </button>
                   <time>{dayTime(r.createdAt)}</time>
-                  <select aria-label={`Status of ${r.name}`} data-first={r.status === p.statuses[0] || undefined} value={r.status} disabled={saving === r.id} onChange={(e) => change(r, e.target.value)}>
+                  <select aria-label={`Status of ${r.name}`} data-first={r.status === p.statuses[0] || undefined} value={r.status ?? p.statuses[0]} disabled={saving === r.id} onChange={(e) => change(r, e.target.value)}>
                     {p.statuses.map((s) => <option key={s}>{s}</option>)}
                   </select>
                 </div>
@@ -81,7 +81,7 @@ export default function People<T extends Person>(p: Props<T>) {
                   <div className="details">
                     <dl>
                       <div><dt>Email</dt><dd><a href={`mailto:${r.email}`}>{r.email}</a></dd></div>
-                      <div><dt>Phone</dt><dd><a href={`tel:${r.phone.replace(/[^\d+]/g, '')}`}>{r.phone}</a></dd></div>
+                      <div><dt>Phone</dt><dd><a href={`tel:${(r.phone ?? '').replace(/[^\d+]/g, '')}`}>{r.phone}</a></dd></div>
                       {p.details(r).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v || 'Not given'}</dd></div>)}
                     </dl>
                     {r.message && <blockquote>{r.message}</blockquote>}

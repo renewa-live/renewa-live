@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
+import ErrorBoundary from './components/ErrorBoundary';
 import { AppProvider, useApp, type PageType } from './context/AppContext';
 import { MetricsProvider } from './lib/useMetrics';
 import Navbar from './components/Navbar';
@@ -91,6 +92,7 @@ function Site() {
 
 export default function App() {
   return (
+    <ErrorBoundary>
     <MotionConfig reducedMotion="user">
       <AppProvider>
         <MetricsProvider>
@@ -98,5 +100,6 @@ export default function App() {
         </MetricsProvider>
       </AppProvider>
     </MotionConfig>
+    </ErrorBoundary>
   );
 }

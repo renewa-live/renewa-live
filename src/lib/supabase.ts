@@ -10,6 +10,11 @@ const db = createClient(url || 'https://not-configured.invalid', anonKey || 'not
 const NOT_CONNECTED = 'This site is not connected to its database yet. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in Vercel, then redeploy.';
 const SETUP = 'The database is not set up for the admin console yet. Run supabase/schema.sql in the Supabase SQL Editor, then try again.';
 
+// Supabase refuses a second subscription on a channel name that is already open,
+// and both the public figures and the console listen at once.
+let channels = 0;
+const newChannel = (name: string) => db.channel(`${name}-${++channels}`);
+
 /** Turns a Supabase error into something a person can act on. */
 function check(error: { message: string; code?: string } | null) {
   if (!error) return;
@@ -59,8 +64,7 @@ export const backend: Backend = {
   },
   onMetrics(cb) {
     if (!configured) return () => {};
-    const channel = db
-      .channel('public-figures')
+    const channel = newChannel('figures')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'impact_metrics' }, (p) => {
         if (p.new && 'currentKg' in p.new) cb(toMetrics(p.new));
       })
@@ -128,7 +132,7 @@ export const backend: Backend = {
     return { volunteers, initiatives, collections: collections.map((c) => ({ ...c, kg: Number(c.kg) })), logs: logRows };
   },
   onAdminChange(cb) {
-    const channel = db.channel('admin-data');
+    const channel = newChannel('admin');
     for (const table of ['volunteers', 'initiatives', 'collections', 'logs']) {
       channel.on('postgres_changes', { event: '*', schema: 'public', table }, cb);
     }
