@@ -1,0 +1,22 @@
+@import 'tailwindcss';
+@import './fx.css';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: 'Poppins', 'Inter Variable', sans-serif;
+}
+
+@layer base {
+  html { background: #020617; }
+  body { font-family: var(--font-sans); background-color: #020617; color: #f8fafc; overflow-x: hidden; }
+  h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); letter-spacing: -0.03em; line-height: 1.15; }
+  button:not(:disabled) { cursor: pointer; }
+  :focus-visible { outline: 2px solid #4ade80; outline-offset: 3px; }
+}
+
+.glass-container-dark {
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}

@@ -1,0 +1,140 @@
+/* Every ambient movement on the site. The block at the end switches it all off for people who ask for less motion. */
+.fx-stage { position: relative; border-radius: 1rem; overflow: hidden; border: 1px solid rgb(255 255 255 / 0.06); background: radial-gradient(90% 110% at 50% 0%, color-mix(in srgb, var(--tint) 20%, transparent), transparent 70%), rgb(2 6 23 / 0.75); }
+.fx-stage svg { display: block; width: 100%; }
+/* Browsers stop animating these while they are off screen. */
+.fx-stage, .fx-small, .fx-land { content-visibility: auto; }
+.fx-stage { aspect-ratio: 320 / 140; }
+.fx-small { display: block; width: 100%; aspect-ratio: 180 / 110; }
+[class*='fx-'] { transform-box: fill-box; }
+
+@keyframes spin { to { rotate: 360deg; } }
+.fx-spin, .fx-wheel, .fx-blades { transform-origin: center; animation: spin 4s linear infinite; }
+.fx-back { animation-direction: reverse; }
+.fx-slow { animation-duration: 12s; }
+.fx-wheel { animation-duration: 1.1s; }
+@keyframes bob { 50% { translate: 0 -1.5px; } }
+.fx-bob { animation: bob 0.5s ease-in-out infinite; }
+@keyframes sway { from { rotate: -2.2deg; } to { rotate: 2.2deg; } }
+.fx-sway { transform-origin: 50% 100%; animation: sway 3.4s ease-in-out infinite alternate; }
+@keyframes grow { from { scale: 0; } 70% { scale: 1.12; } }
+.fx-grow { transform-origin: 50% 100%; animation: grow 0.8s cubic-bezier(0.2, 0.9, 0.3, 1) backwards; }
+@keyframes star { 50% { opacity: 0.15; } }
+.fx-star { animation: star 4s ease-in-out infinite; }
+@keyframes road { to { stroke-dashoffset: -40; } }
+.fx-road { animation: road 1.1s linear infinite; }
+@keyframes drive { from { translate: -10rem 0; } to { translate: 100vw 0; } }
+.fx-drive { animation: drive 22s linear infinite; }
+@keyframes birds { from { translate: 105vw 0; } 50% { margin-top: -18px; } to { translate: -10vw 0; } }
+.fx-birds { animation: birds 38s linear infinite; }
+
+@keyframes float { 0%, 100% { translate: 0 0; rotate: -8deg; } 33% { translate: 18px -30px; rotate: 10deg; } 66% { translate: -14px -12px; rotate: -16deg; } }
+.fx-float { animation: float 14s ease-in-out infinite; opacity: 0.75; filter: drop-shadow(0 10px 18px rgb(16 185 129 / 0.25)); }
+@keyframes fall { from { translate: 0 -8vh; rotate: 0deg; } 25% { margin-left: 34px; } 50% { margin-left: -14px; } 75% { margin-left: 28px; } to { translate: 0 108vh; rotate: 420deg; } }
+.fx-fall { top: 0; opacity: 0.32; animation: fall 16s linear infinite; }
+
+.fx-aurora { mask-image: linear-gradient(transparent, #000 12%, #000 78%, transparent); }
+.fx-aurora i { position: absolute; width: 70%; height: 80%; border-radius: 50%; opacity: 0.7; animation: aurora 18s ease-in-out infinite alternate; }
+.fx-aurora i:nth-child(1) { left: -20%; top: -20%; background: radial-gradient(closest-side, rgb(16 185 129 / 0.2), transparent); }
+.fx-aurora i:nth-child(2) { right: -20%; top: 10%; background: radial-gradient(closest-side, rgb(14 165 233 / 0.16), transparent); animation-duration: 23s; }
+.fx-aurora i:nth-child(3) { left: 20%; bottom: -35%; background: radial-gradient(closest-side, rgb(34 197 94 / 0.16), transparent); animation-duration: 28s; }
+@keyframes aurora { to { translate: 18% 12%; scale: 1.25; } }
+
+@keyframes wave { to { translate: -50% 0; } }
+.fx-wave { animation: wave 7s linear infinite; }
+.fx-wave-b { animation-duration: 11s; animation-direction: reverse; }
+.fx-fill { transition: height 1.8s cubic-bezier(0.16, 1, 0.3, 1); animation: fill 2s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+@keyframes fill { from { height: 0; } }
+
+/* Process scenes */
+@keyframes belt { to { stroke-dashoffset: -16; } }
+.fx-belt { animation: belt 0.7s linear infinite; }
+@keyframes carry { 0% { translate: 0 0; opacity: 0; } 8% { opacity: 1; } 78% { translate: 158px 0; opacity: 1; rotate: 0deg; } 88%, 100% { translate: 170px 26px; opacity: 0; rotate: 30deg; } }
+.fx-carry { animation: carry 6s linear infinite; }
+@keyframes dropin { 0% { translate: 0 -4px; opacity: 0; } 15% { opacity: 1; } 100% { translate: 6px 26px; rotate: 220deg; opacity: 0.9; } }
+.fx-drop { transform-origin: center; animation: dropin 1.1s ease-in infinite; }
+@keyframes blink { 50% { opacity: 0.25; } }
+.fx-blink { animation: blink 1.4s ease-in-out infinite; }
+@keyframes sheet { 0% { translate: -70px -50px; rotate: -50deg; opacity: 0; } 20% { opacity: 1; } 75% { translate: 0 52px; rotate: 24deg; opacity: 1; } 90%, 100% { translate: 0 74px; rotate: 40deg; opacity: 0; } }
+.fx-sheet { transform-origin: center; animation: sheet 4.4s ease-in infinite; }
+@keyframes slosh { from { translate: -5px 1px; } to { translate: 5px -2px; } }
+.fx-slosh { animation: slosh 1.6s ease-in-out infinite alternate; }
+@keyframes bubble { from { translate: 0 0; opacity: 0.9; } to { translate: 0 -34px; opacity: 0; } }
+.fx-bubble { animation: bubble 2.4s ease-in infinite; }
+@keyframes crane { 0%, 18% { translate: 0 0; } 46%, 64% { translate: 147px 0; } 92%, 100% { translate: 0 0; } }
+.fx-crane { animation: crane 7s ease-in-out infinite; }
+@keyframes hoist { 0%, 100% { translate: 0 12px; } 14%, 92% { translate: 0 -8px; } 5% { translate: 0 14px; } }
+.fx-hoist { animation: hoist 7s ease-in-out infinite; }
+@keyframes held { 0%, 4% { opacity: 0; } 6%, 50% { opacity: 1; translate: 0 0; } 57% { opacity: 0.6; translate: 0 18px; } 58%, 100% { opacity: 0; } }
+.fx-held { animation: held 7s linear infinite; }
+@keyframes glow { 50% { opacity: 0.55; } }
+.fx-glow { animation: glow 1.3s ease-in-out infinite; }
+@keyframes spark { from { translate: 0 0; opacity: 1; } to { translate: 9px -38px; opacity: 0; } }
+.fx-spark { animation: spark 1.5s ease-out infinite; }
+@keyframes pour { 50% { stroke-width: 3.5; } }
+.fx-pour { animation: pour 0.5s ease-in-out infinite; }
+@keyframes rise { 0%, 8% { translate: 0 66px; } 60%, 88% { translate: 0 0; } 100% { translate: 0 66px; } }
+.fx-rise { animation: rise 6s ease-in-out infinite; }
+@keyframes shard { 0% { translate: 0 -12px; opacity: 0; } 10% { opacity: 1; } 80% { opacity: 1; } 100% { translate: 0 62px; rotate: 200deg; opacity: 0; } }
+.fx-shard { transform-origin: center; animation: shard 1.4s ease-in infinite; }
+@keyframes twinkle { 0%, 45%, 100% { scale: 0; } 20% { scale: 1.25; rotate: 45deg; } }
+.fx-twinkle { transform-origin: center; animation: twinkle 3s ease-in-out infinite; }
+@keyframes pulse { from { stroke-dashoffset: 10; } to { stroke-dashoffset: -100; } }
+.fx-pulse { animation: pulse 2.6s linear infinite; }
+@keyframes scan { to { translate: 350px 0; } }
+.fx-scan { animation: scan 4.5s linear infinite; }
+@keyframes scrap { 0% { translate: 0 -16px; opacity: 0; } 12% { opacity: 1; } 55% { translate: 0 106px; rotate: 190deg; opacity: 1; scale: 1; } 85%, 100% { translate: 0 116px; rotate: 190deg; opacity: 0; scale: 0.4; } }
+.fx-scrap { transform-origin: center; animation: scrap 4.2s ease-in infinite; }
+@keyframes sproutup { 0%, 6% { scale: 0; } 38%, 88% { scale: 1; rotate: 0deg; } 48% { rotate: 3deg; } 62% { rotate: -3deg; } 100% { scale: 0; } }
+.fx-sprout { transform-origin: 50% 100%; animation: sproutup 7.5s ease-in-out infinite; }
+@keyframes worm { 50% { translate: 26px 2px; scale: 1.12 0.9; } }
+.fx-worm { animation: worm 4s ease-in-out infinite; }
+@keyframes look { 0%, 100% { translate: 0 0; } 30% { translate: 40px 14px; } 60% { translate: 78px -4px; } }
+.fx-look { animation: look 6s ease-in-out infinite; }
+@keyframes bar { from { scale: 1 0; } }
+.fx-bar { transform-origin: 50% 100%; animation: bar 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.1) backwards; }
+@keyframes pop { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+.fx-pop { animation: pop 2.6s ease-in-out infinite; }
+@keyframes link { to { stroke-dashoffset: -44; } }
+.fx-link { animation: link 2.4s linear infinite; }
+@keyframes toss { 0%, 15% { translate: 0 -34px; opacity: 0; rotate: -30deg; } 28% { opacity: 1; } 50%, 100% { translate: 0 28px; opacity: 1; rotate: 20deg; } 51%, 100% { opacity: 0; } }
+.fx-toss { transform-origin: center; animation: toss 3.6s ease-in infinite; }
+@keyframes lid { 0%, 10%, 62%, 100% { rotate: 0deg; } 22%, 46% { rotate: -38deg; } }
+.fx-lid { transform-origin: 0% 100%; animation: lid 3.6s ease-in-out infinite; }
+@keyframes smoke { from { translate: 0 0; scale: 0.6; opacity: 0.6; } to { translate: 14px -22px; scale: 1.9; opacity: 0; } }
+.fx-smoke { transform-origin: center; animation: smoke 3s ease-out infinite; }
+@keyframes shuttle { 0%, 12% { left: 16%; transform: none; } 42% { left: 48%; transform: none; } 50% { left: 48%; transform: scaleX(-1); } 92% { left: 16%; transform: scaleX(-1); } 100% { left: 16%; transform: none; } }
+.fx-shuttle { transform-box: border-box; animation: shuttle 7s ease-in-out infinite; }
+@keyframes line { 0% { stroke-dashoffset: 100; } 45%, 100% { stroke-dashoffset: 0; } }
+.fx-line { animation: line 5s ease-in-out infinite; }
+@keyframes tumble { 0% { translate: 0 -24px; rotate: 0deg; opacity: 0; } 15% { opacity: 1; } 75% { translate: 0 44px; rotate: 150deg; opacity: 1; } 85%, 100% { translate: 0 50px; rotate: 160deg; opacity: 0; } }
+.fx-tumble { transform-origin: center; animation: tumble 3.6s ease-in infinite; }
+@keyframes flap { 0%, 100% { translate: 0 0; } 25% { translate: 26px -7px; scale: 1 0.5; } 50% { translate: 56px 3px; } 75% { translate: 26px 6px; scale: 1 0.5; } }
+.fx-flap { animation: flap 7s ease-in-out infinite; }
+@keyframes ring { from { scale: 0.5; opacity: 0.9; } to { scale: 1.5; opacity: 0; } }
+.fx-ring { transform-origin: center; animation: ring 2.8s ease-out infinite; }
+.fx-plant path, .fx-plant g { transition: transform 0.7s cubic-bezier(0.3, 1.5, 0.5, 1), stroke-dashoffset 0.8s ease-out; }
+.fx-plant path { transform-box: view-box; transform-origin: 0 0; }
+@keyframes flame { 50% { scale: 0.92 0.78; } }
+.fx-flame { transform-origin: 50% 0%; animation: flame 0.16s ease-in-out infinite; }
+@keyframes hover { 0%, 100% { translate: 0 0; rotate: 14deg; } 50% { translate: 8px -26px; rotate: 18deg; } }
+.fx-rocket { animation: hover 5s ease-in-out infinite; filter: drop-shadow(0 24px 34px rgb(16 185 129 / 0.35)); }
+
+/* Vine under the headline word */
+.fx-vine path { stroke-dasharray: 100; animation: vine 1.6s 1s ease-out backwards; }
+@keyframes vine { from { stroke-dashoffset: 100; } }
+.fx-vine g { transform-origin: 0 100%; animation: grow 0.5s backwards; }
+
+/* A soft light that follows the pointer across cards */
+[data-glow] { --gx: 50%; --gy: 50%; }
+[data-glow]::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.35s; z-index: 15; background: radial-gradient(260px circle at var(--gx) var(--gy), rgb(52 211 153 / 0.17), transparent 70%); }
+[data-glow]:hover::after { opacity: 1; }
+
+/* Light running round a border */
+@property --turn { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.fx-border::before { content: ''; position: absolute; inset: 0; padding: 1.5px; border-radius: inherit; pointer-events: none; z-index: 16; background: conic-gradient(from var(--turn), transparent 0 62%, #34d399 76%, #38bdf8 86%, transparent 94%); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: turn 6s linear infinite; }
+@keyframes turn { to { --turn: 360deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  [class*='fx-'], [class*='fx-']::before, .fx-aurora i, .fx-vine path, .fx-vine g, .animate-pulse, .animate-ping, .animate-spin, .animate-bounce { animation: none !important; transition: none !important; }
+  .fx-fall, .fx-birds, .fx-carry:nth-of-type(n + 3), .fx-sheet, .fx-smoke, .fx-scan { display: none; }
+}
