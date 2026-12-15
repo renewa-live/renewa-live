@@ -46,10 +46,10 @@ export default function About() {
       imagePosition: "object-[center_55%]"
     },
     {
-      name: "Aditya Sharma",
+      name: "Uvwonx Reddy",
       role: "Director of Logistics & Communication and Outreach Lead",
       bio: "Coordinates national collection logistics, inter-hub transit channels, and volunteer outreach networks, ensuring responsive communications and zero-loss dispatching.",
-      image: "/images/aditya-sharma.webp",
+      image: "/images/uvwonx-reddy.webp",
       imagePosition: "object-[center_20%]"
     },
     {

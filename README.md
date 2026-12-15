@@ -22,6 +22,8 @@ Do these in order.
 
 After that, every push to `main` goes live and every other branch gets its own preview link.
 
+If sign-in fails, run `supabase/check-admin.sql`. It shows which accounts exist, whether they are confirmed and who is an admin.
+
 ## Admin console
 
 Sign in at `/login`.

@@ -91,7 +91,9 @@ export const backend: Backend = {
     if (error) {
       throw new Error(
         /invalid login/i.test(error.message)
-          ? 'That email and password do not match.'
+          ? 'That email and password do not match an account. Use the email and password you created in Supabase under Authentication > Users. The old passcodes no longer work.'
+          : /not confirmed/i.test(error.message)
+            ? 'This email is not confirmed yet. In Supabase, delete the user and add it again with Auto Confirm User ticked.'
           : /fetch|network/i.test(error.message)
             ? 'Could not reach the sign-in service. Check your connection and try again.'
             : error.message,
@@ -100,7 +102,7 @@ export const backend: Backend = {
     const { data: ok, error: rpcError } = await db.rpc('is_admin');
     if (rpcError || !ok) await db.auth.signOut();
     check(rpcError);
-    if (!ok) throw new Error('This account does not have admin access. An existing admin can add it with supabase/make-admin.sql.');
+    if (!ok) throw new Error('Your password is correct, but this account is not an admin yet. Run supabase/make-admin.sql with this email in the Supabase SQL Editor.');
     return email;
   },
   async signOut() {

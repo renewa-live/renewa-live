@@ -25,7 +25,21 @@ import {
   X
 } from 'lucide-react';
 
-const carouselImages = [
+const carouselImages: { url: string; label: string; caption: string; position?: string; note?: string }[] = [
+  {
+    url: "/images/recognition.webp",
+    label: "Recognition by nationwide recycling initiatives",
+    caption: "Certificates of appreciation from ITC's WOW - Well Being Out of Waste initiative.",
+    position: "50% 88%",
+    note: "Certificates from ITC WOW."
+  },
+  {
+    url: "/images/school-event.webp",
+    label: "Educational event at government school",
+    caption: "Talking with students about sorting and recycling waste.",
+    position: "50% 35%",
+    note: "Recycling session at school."
+  },
   {
     url: "/images/sacks.webp",
     label: "Regional Hub Batching",
@@ -68,7 +82,29 @@ const carouselImages = [
   }
 ];
 
-const hubGalleryPhotos = [
+const hubGalleryPhotos: { id: string; url: string; title: string; category: string; metrics: string; description: string; location: string; position?: string; event?: boolean }[] = [
+  {
+    id: 'recognition',
+    url: '/images/recognition.webp',
+    title: 'Recognition by nationwide recycling initiatives',
+    category: 'Recognition',
+    metrics: 'Certificates of Appreciation',
+    description: "Certificates of appreciation from ITC's WOW - Well Being Out of Waste initiative, for contributing dry recyclable waste.",
+    location: 'Hyderabad',
+    position: '50% 94%',
+    event: true
+  },
+  {
+    id: 'school-event',
+    url: '/images/school-event.webp',
+    title: 'Educational event at government school',
+    category: 'Education',
+    metrics: 'Student Session',
+    description: 'Our team talking with students at a government school about sorting and recycling waste.',
+    location: 'Government School',
+    position: '50% 35%',
+    event: true
+  },
   {
     id: 'sack-batching',
     url: '/images/sacks.webp',
@@ -583,7 +619,7 @@ export default function Home() {
                     transition={{ duration: 0.25 }}
                     className="text-[11px] text-slate-600 font-medium leading-relaxed font-sans"
                   >
-                    Monitoring active regional loops for {slide.label}.
+                    {slide.note ?? `Monitoring active regional loops for ${slide.label}.`}
                   </motion.p>
                 </AnimatePresence>
               </div>
@@ -596,6 +632,7 @@ export default function Home() {
                     src={slide.url}
                     onError={() => setSlides((all) => (all.length > 1 ? all.filter((x) => x.url !== slide.url) : all))}
                     alt={slide.label}
+                    style={{ objectPosition: slide.position }}
                     initial={{ opacity: 0, scale: 1.05 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.95 }}
@@ -665,7 +702,7 @@ export default function Home() {
                       transition={{ duration: 0.3 }}
                       className="text-[11px] text-slate-300 font-sans leading-relaxed"
                     >
-                      <span className="text-white font-bold">{slide.label}:</span> {slide.caption}
+                      <span className="text-white font-bold">{slide.label}<span className="hidden sm:inline">:</span></span> <span className="hidden sm:inline">{slide.caption}</span>
                     </motion.p>
                   </AnimatePresence>
                 </div>
@@ -1073,7 +1110,8 @@ export default function Home() {
                 <img
                   src={photo.url}
                   alt={photo.title}
-                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                  style={{ objectPosition: photo.position }}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent opacity-80 group-hover:opacity-60 transition-opacity duration-300" />
@@ -1093,7 +1131,7 @@ export default function Home() {
 
               {/* Photo Info Content */}
               <div className="p-5 space-y-3">
-                <h3 className="text-base font-bold text-white font-heading leading-snug group-hover:text-emerald-300 transition-colors line-clamp-1">
+                <h3 className="text-base font-bold text-white font-heading leading-snug group-hover:text-emerald-300 transition-colors line-clamp-2 min-h-[2.75em]">
                   {photo.title}
                 </h3>
 
@@ -1163,15 +1201,15 @@ export default function Home() {
 
                     <div className="space-y-3 pt-3 border-t border-white/10">
                       <div className="flex justify-between items-center text-xs">
-                        <span className="text-slate-400">Hub Location:</span>
+                        <span className="text-slate-400">{selectedHubPhoto.event ? 'Location:' : 'Hub Location:'}</span>
                         <span className="text-white font-semibold">{selectedHubPhoto.location}</span>
                       </div>
                       <div className="flex justify-between items-center text-xs">
-                        <span className="text-slate-400">Facility Unit:</span>
+                        <span className="text-slate-400">{selectedHubPhoto.event ? 'Type:' : 'Facility Unit:'}</span>
                         <span className="text-white font-semibold">{selectedHubPhoto.category}</span>
                       </div>
                       <div className="flex justify-between items-center text-xs">
-                        <span className="text-slate-400">Material Classification:</span>
+                        <span className="text-slate-400">{selectedHubPhoto.event ? 'Details:' : 'Material Classification:'}</span>
                         <span className="text-emerald-400 font-semibold">{selectedHubPhoto.metrics}</span>
                       </div>
                     </div>
